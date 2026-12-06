@@ -177,7 +177,7 @@ const char *frequenciaParaTexto(Frequencia frequencia)
 }
 
 //------------------------------------------------------------
-//
+// Função para converter o período do encontro em texto
 
 int converteTextoAtividade(const char *texto, Atividade *atividade)
 {
@@ -207,6 +207,7 @@ int converteTextoAtividade(const char *texto, Atividade *atividade)
 }
 
 //------------------------------------------------------------
+// Função para converter o período do encontro em texto
 
 const char *atividadeParaTexto(Atividade atividade)
 {
@@ -226,7 +227,8 @@ const char *atividadeParaTexto(Atividade atividade)
     }
 }
 
-//------------------------------------------------------------
+//-----------------------------------------------------------------------------------------------
+// Função para converter o período do encontro em texto
 
 int converteTextoTerreno(const char *texto, Terreno *terreno)
 {
@@ -275,7 +277,8 @@ int converteTextoTerreno(const char *texto, Terreno *terreno)
     return 1;
 }
 
-//------------------------------------------------------------
+//-------------------------------------------------------------
+// Função para converter o período do encontro em texto
 
 const char *terrenoParaTexto(Terreno terreno)
 {
@@ -309,6 +312,9 @@ const char *terrenoParaTexto(Terreno terreno)
         return "INVALIDO";
     }
 }
+
+//------------------------------------------------------------
+// Função para converter uma lista de terrenos a partir de uma string
 
 int converteListaTerrenos(const char *texto, Terreno terrenos[], int *quantidade)
 {
@@ -362,6 +368,7 @@ int converteListaTerrenos(const char *texto, Terreno terrenos[], int *quantidade
 }
 
 //------------------------------------------------------------
+// Função para converter uma lista de climas a partir de uma string
 
 int converteTextoClima(const char *texto, Clima *clima)
 {
@@ -403,6 +410,7 @@ int converteTextoClima(const char *texto, Clima *clima)
 }
 
 //------------------------------------------------------------
+// Função para converter o período do encontro em texto
 
 const char *climaParaTexto(Clima clima)
 {
@@ -432,6 +440,7 @@ const char *climaParaTexto(Clima clima)
 }
 
 //------------------------------------------------------------
+// Função para converter uma lista de climas a partir de uma string
 
 int converteListaClimas(const char *texto, Clima climas[], int *quantidade)
 {
@@ -506,6 +515,7 @@ int converteListaClimas(const char *texto, Clima climas[], int *quantidade)
 }
 
 //------------------------------------------------------------
+// Função para converter a organização do monstro a partir de uma string
 
 int converteTextoOrganizacao(const char *texto, Organizacao *organizacao)
 {
@@ -579,6 +589,7 @@ int converteTextoOrganizacao(const char *texto, Organizacao *organizacao)
 }
 
 //------------------------------------------------------------
+// Função para converter a organização do monstro em texto
 
 const char *organizacaoParaTexto(Organizacao organizacao)
 {
@@ -633,6 +644,7 @@ const char *organizacaoParaTexto(Organizacao organizacao)
 }
 
 //------------------------------------------------------------
+// Função para converter a dieta do monstro a partir de uma string
 
 
 int converteTextoDieta(const char *texto, Dieta *dieta)
@@ -671,6 +683,7 @@ int converteTextoDieta(const char *texto, Dieta *dieta)
 }
 
 //------------------------------------------------------------
+// Função para converter a dieta do monstro em texto
 
 const char *dietaParaTexto(Dieta dieta)
 {
@@ -698,6 +711,7 @@ const char *dietaParaTexto(Dieta dieta)
 }
 
 //------------------------------------------------------------
+// Função para converter a ordem do monstro a partir de uma string
 
 int converteTextoOrdem(const char *texto, EixoOrdem *ordem)
 {
@@ -727,6 +741,7 @@ int converteTextoOrdem(const char *texto, EixoOrdem *ordem)
 }
 
 //------------------------------------------------------------
+// Função para converter a ordem do monstro em texto
 
 const char *ordemParaTexto(EixoOrdem ordem)
 {
@@ -748,6 +763,7 @@ const char *ordemParaTexto(EixoOrdem ordem)
 }
 
 //------------------------------------------------------------
+// Função para converter a moral do monstro a partir de uma string
 
 int converteTextoMoral(const char *texto, EixoMoral *moral)
 {
@@ -777,6 +793,7 @@ int converteTextoMoral(const char *texto, EixoMoral *moral)
 }
 
 //------------------------------------------------------------
+// Função para converter a moral do monstro em texto
 
 const char *moralParaTexto(EixoMoral moral)
 {
@@ -798,6 +815,7 @@ const char *moralParaTexto(EixoMoral moral)
 }
 
 //------------------------------------------------------------
+// Função para converter o tamanho do monstro a partir de uma string
 
 int converteTextoTamanho(const char *texto, Tamanho *tamanho)
 {
@@ -831,6 +849,7 @@ int converteTextoTamanho(const char *texto, Tamanho *tamanho)
 }
 
 //------------------------------------------------------------
+// Função para converter o tamanho do monstro em texto
 
 const char *tamanhoParaTexto(Tamanho tamanho)
 {
@@ -855,6 +874,7 @@ const char *tamanhoParaTexto(Tamanho tamanho)
 }
 
 //------------------------------------------------------------
+// Função para converter a classificação moral do monstro a partir de uma string
 
 int converteTextoClassificacaoMoral(
     const char *texto,
@@ -894,6 +914,7 @@ int converteTextoClassificacaoMoral(
 }
 
 //------------------------------------------------------------
+// Função para converter a classificação moral do monstro em texto
 
 const char *classificacaoMoralParaTexto(
     ClassificacaoMoral classificacao)
@@ -922,6 +943,7 @@ const char *classificacaoMoralParaTexto(
 }
 
 //------------------------------------------------------------
+// Função para exibir as informações de um monstro
 
 void mostrarMonstro(const Monstro *monstro)
 {
@@ -1108,6 +1130,7 @@ printf("--------------------------------\n");
 }
 
 //------------------------------------------------------------
+// Função para converter o tipo de movimento a partir de uma string
 
 int converteTextoTipoMovimento(const char *texto, TipoMovimento *tipo)
 {
@@ -1141,6 +1164,7 @@ int converteTextoTipoMovimento(const char *texto, TipoMovimento *tipo)
 }
 
 //------------------------------------------------------------
+// Função para converter o tipo de movimento em texto
 
 const char *tipoMovimentoParaTexto(TipoMovimento tipo)
 {
@@ -1164,6 +1188,7 @@ const char *tipoMovimentoParaTexto(TipoMovimento tipo)
 }
 
 //------------------------------------------------------------
+// Função para converter um movimento a partir de uma string
 
 int converteTextoMovimento(const char *texto, Movimento *movimento)
 {
@@ -1237,6 +1262,7 @@ int converteTextoMovimento(const char *texto, Movimento *movimento)
 }
 
 //------------------------------------------------------------
+// Função para converter uma lista de movimentos a partir de uma string
 
 int converteListaMovimentos(const char *texto, Movimento movimentos[], int *quantidade)
 {
@@ -1323,6 +1349,7 @@ int converteListaMovimentos(const char *texto, Movimento movimentos[], int *quan
 }
 
 //------------------------------------------------------------
+// Função para exibir as informações de um ataque
 
 void mostrarAtaque(const Ataque *ataque)
 {
@@ -1340,6 +1367,7 @@ void mostrarAtaque(const Ataque *ataque)
 }
 
 //------------------------------------------------------------
+// Função para converter um ataque a partir de uma string
 
 
 int converteTextoAtaque(const char *texto, Ataque *ataque)
@@ -1355,13 +1383,7 @@ int converteTextoAtaque(const char *texto, Ataque *ataque)
 
     int caracteresLidos = 0;
 
-    int resultado = sscanf(
-        texto,
-        "%49[^:]:%49s%n",
-        nome,
-        danoTexto,
-        &caracteresLidos
-    );
+    int resultado = sscanf( texto, "%49[^:]:%49s%n", nome, danoTexto, &caracteresLidos);
 
     if (resultado != 2) {
         return 0;
@@ -1382,6 +1404,7 @@ int converteTextoAtaque(const char *texto, Ataque *ataque)
 }
 
 //------------------------------------------------------------
+// Função para exibir as informações de uma lista de ataques
 
 
 int converteListaAtaques(const char *texto, Ataque ataques[], int *quantidade)
@@ -1450,6 +1473,7 @@ int converteListaAtaques(const char *texto, Ataque ataques[], int *quantidade)
 }
 
 //------------------------------------------------------------
+// Função para exibir as informações de uma habilidade especial
 
 
 int converteTextoHabilidadeEspecial(const char *texto, HabilidadeEspecial *habilidade)
@@ -1490,6 +1514,7 @@ int converteTextoHabilidadeEspecial(const char *texto, HabilidadeEspecial *habil
 }
 
 //------------------------------------------------------------
+// Função para exibir as informações de uma habilidade especial
 
 
 void mostrarHabilidadeEspecial(const HabilidadeEspecial *habilidade)
@@ -1507,7 +1532,7 @@ void mostrarHabilidadeEspecial(const HabilidadeEspecial *habilidade)
 }
 
 //------------------------------------------------------------
-
+// Função para converter uma lista de habilidades especiais a partir de uma string
 
 int converteListaHabilidadesEspeciais(const char *texto, HabilidadeEspecial habilidades[], int *quantidade)
 {
@@ -1581,6 +1606,7 @@ int converteListaHabilidadesEspeciais(const char *texto, HabilidadeEspecial habi
 }
 
 //------------------------------------------------------------
+// Função para converter um intervalo de inteiros a partir de uma string
 
 
 int converteTextoIntervaloInteiro(const char *texto, IntervaloInteiro *intervalo)
@@ -1614,6 +1640,7 @@ int converteTextoIntervaloInteiro(const char *texto, IntervaloInteiro *intervalo
 }
 
 //------------------------------------------------------------
+// Função para converter um intervalo de reais a partir de uma string
 
 
 int converteTextoIntervaloReal(const char *texto, IntervaloReal *intervalo)
@@ -1646,6 +1673,7 @@ int converteTextoIntervaloReal(const char *texto, IntervaloReal *intervalo)
 }
 
 //------------------------------------------------------------
+// Função para converter um tesouro a partir de uma string
 
 
 int converteTextoTesouro(const char *texto, Tesouro *tesouro)
@@ -1702,6 +1730,7 @@ int converteTextoTesouro(const char *texto, Tesouro *tesouro)
 }
 
 //------------------------------------------------------------
+// Função para converter uma lista de tesouros a partir de uma string
 
 
 int converteListaTesouros(const char *texto, Tesouro tesouros[], int *quantidade)
@@ -1777,6 +1806,7 @@ int converteListaTesouros(const char *texto, Tesouro tesouros[], int *quantidade
 }
 
 //------------------------------------------------------------
+// Função para exibir as informações de um tesouro
 
 
 void mostrarTesouro(const Tesouro *tesouro)
@@ -1791,6 +1821,7 @@ void mostrarTesouro(const Tesouro *tesouro)
 }
 
 //------------------------------------------------------------
+// Função para converter um modificador de terreno a partir de uma string
 
 
 int converteTextoModificadorTerreno(const char *texto, ModificadorTerreno *modificador)
@@ -1827,6 +1858,7 @@ int converteTextoModificadorTerreno(const char *texto, ModificadorTerreno *modif
 }
 
 //------------------------------------------------------------
+// Função para converter uma lista de modificadores de terreno a partir de uma string
 
 
 int converteListaModificadoresTerreno(const char *texto, ModificadorTerreno modificadores[], int *quantidade)
@@ -1908,7 +1940,7 @@ int converteListaModificadoresTerreno(const char *texto, ModificadorTerreno modi
 }
 
 //------------------------------------------------------------
-//
+// Função para exibir as informações de um modificador de terreno
 
 void mostrarModificadorTerreno(const ModificadorTerreno *modificador)
 {
@@ -1923,7 +1955,7 @@ void mostrarModificadorTerreno(const ModificadorTerreno *modificador)
 }
 
 //------------------------------------------------------------
-
+// Função para copiar texto de forma segura
 
 int copiarTextoSeguro(char *destino, size_t capacidade, const char *origem)
 {
@@ -1943,7 +1975,7 @@ int copiarTextoSeguro(char *destino, size_t capacidade, const char *origem)
 }
 
 //------------------------------------------------------------
-
+// Função para separar chave e valor de uma linha no formato "chave=valor"
 
 int separarChaveValor(const char *linha, char *chave, size_t capacidadeChave, char *valor, size_t capacidadeValor)
 {
@@ -1982,7 +2014,7 @@ int separarChaveValor(const char *linha, char *chave, size_t capacidadeChave, ch
 }
 
 //------------------------------------------------------------
-
+// Função para remover quebras de linha de uma string
 
 void removerQuebraLinha(char *texto)
 {
@@ -1994,7 +2026,7 @@ void removerQuebraLinha(char *texto)
 }
 
 //------------------------------------------------------------
-
+// Função para testar a leitura do bestiário a partir de um arquivo
 
 int testarLeituraBestiario(const char *nomeArquivo)
 {
@@ -2145,6 +2177,7 @@ int testarLeituraBestiario(const char *nomeArquivo)
 }
 
 //------------------------------------------------------------
+// Função para processar um campo de um monstro a partir de uma chave e valor
 
 
 int processarCampoMonstro(Monstro *monstro, const char *chave, const char *valor)
@@ -2322,10 +2355,7 @@ int processarCampoMonstro(Monstro *monstro, const char *chave, const char *valor
 
     else if (strcmp(chave, "modTerreno") == 0)
     {
-        return converteListaModificadoresTerreno(
-            valor,
-            monstro->modificadoresTerreno,
-            &monstro->quantidadeModificadoresTerreno);
+        return converteListaModificadoresTerreno( valor, monstro->modificadoresTerreno, &monstro->quantidadeModificadoresTerreno);
     }
 
     else if (strcmp(chave, "bonusPorAdicional") == 0)
@@ -2345,26 +2375,17 @@ int processarCampoMonstro(Monstro *monstro, const char *chave, const char *valor
 
     else if (strcmp(chave, "descricaoCombate") == 0)
     {
-        return copiarTextoSeguro(
-            monstro->descricaoCombate,
-            sizeof(monstro->descricaoCombate),
-            valor);
+        return copiarTextoSeguro( monstro->descricaoCombate, sizeof(monstro->descricaoCombate), valor);
     }
 
     else if (strcmp(chave, "habitatSociedade") == 0)
     {
-        return copiarTextoSeguro(
-            monstro->habitatSociedade,
-            sizeof(monstro->habitatSociedade),
-            valor);
+        return copiarTextoSeguro( monstro->habitatSociedade, sizeof(monstro->habitatSociedade), valor);
     }
 
     else if (strcmp(chave, "descricaoEcologia") == 0)
     {
-        return copiarTextoSeguro(
-            monstro->descricaoEcologia,
-            sizeof(monstro->descricaoEcologia),
-            valor);
+        return copiarTextoSeguro( monstro->descricaoEcologia, sizeof(monstro->descricaoEcologia), valor);
     }
 
     else
@@ -2377,7 +2398,7 @@ int processarCampoMonstro(Monstro *monstro, const char *chave, const char *valor
 }
 
 //------------------------------------------------------------
-
+// Função para validar os dados de um monstro
 
 int validaMonstro(const Monstro *monstro)
 {

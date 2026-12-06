@@ -1,6 +1,11 @@
 #include "grupo.h"
 #include <stdio.h>
 
+
+//-----------------------------------------------------------------------------------------------
+// Função para buscar um personagem no cadastro por ID
+
+
 static const PERSONAGEM *buscaPersonagemConst(const CadastroPersonagens *cadastro, int id)
 {
     if (!cadastro)
@@ -16,6 +21,9 @@ static const PERSONAGEM *buscaPersonagemConst(const CadastroPersonagens *cadastr
     }
     return NULL;
 }
+
+//-----------------------------------------------------------------------------------------------
+// Função para calcular o poder total de um personagem, incluindo equipamentos
 
 static int calculaPoderTotalPersonagem(const PERSONAGEM *p)
 {
@@ -39,6 +47,9 @@ static int calculaPoderTotalPersonagem(const PERSONAGEM *p)
     return total;
 }
 
+//-----------------------------------------------------------------------------------------------
+// Funções para manipulação do grupo de aventura
+
 void inicializaGrupo(GrupoAventura *grupo)
 {
     if (!grupo)
@@ -52,6 +63,9 @@ void inicializaGrupo(GrupoAventura *grupo)
     grupo->quantidade = 0;
     grupo->poderTotal = 0;
 }
+
+//-----------------------------------------------------------------------------------------------
+// Função para calcular o poder total do grupo de aventura
 
 int calculaPoderGrupo(GrupoAventura *grupo, const CadastroPersonagens *cadastro)
 {
@@ -73,6 +87,9 @@ int calculaPoderGrupo(GrupoAventura *grupo, const CadastroPersonagens *cadastro)
     grupo->poderTotal = soma;
     return soma;
 }
+
+//-----------------------------------------------------------------------------------------------
+// Funções para adicionar e Personagens
 
 int adicionaPersonagemGrupo(GrupoAventura *grupo, const CadastroPersonagens *cadastro, int idPersonagem)
 {
@@ -101,6 +118,9 @@ int adicionaPersonagemGrupo(GrupoAventura *grupo, const CadastroPersonagens *cad
     calculaPoderGrupo(grupo, cadastro);
     return 1;
 }
+
+//-----------------------------------------------------------------------------------------------
+// Função para remover um personagem do grupo de aventura
 
 int removePersonagemGrupo(GrupoAventura *grupo, const CadastroPersonagens *cadastro, int idPersonagem)
 {
@@ -139,6 +159,9 @@ int removePersonagemGrupo(GrupoAventura *grupo, const CadastroPersonagens *cadas
     }
     return 1;
 }
+
+//-----------------------------------------------------------------------------------------------
+// Função para exibir o grupo de aventura e seus personagens
 
 void exibeGrupo(const GrupoAventura *grupo, const CadastroPersonagens *cadastro)
 {

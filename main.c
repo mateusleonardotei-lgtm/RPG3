@@ -41,7 +41,7 @@ static void populaCadastroExemplo(CadastroPersonagens *cad)
 
     PERSONAGEM p1 = {0};
     p1.id = 1;
-    strcpy(p1.nome, "Aldric");
+    strcpy(p1.nome, "Carlos");
     p1.raca = HUMANO;
     p1.classe = GUERREIRO;
     p1.nivel = 3;
@@ -65,7 +65,7 @@ static void populaCadastroExemplo(CadastroPersonagens *cad)
 
     PERSONAGEM p2 = {0};
     p2.id = 2;
-    strcpy(p2.nome, "Lyra");
+    strcpy(p2.nome, "Vitor");
     p2.raca = ELFO;
     p2.classe = MAGO;
     p2.nivel = 3;
@@ -87,7 +87,7 @@ static void populaCadastroExemplo(CadastroPersonagens *cad)
 
     PERSONAGEM p3 = {0};
     p3.id = 3;
-    strcpy(p3.nome, "Thorin");
+    strcpy(p3.nome, "Fabricio");
     p3.raca = ANAO;
     p3.classe = CLERIGO;
     p3.nivel = 3;
@@ -109,7 +109,7 @@ static void populaCadastroExemplo(CadastroPersonagens *cad)
 
     PERSONAGEM p4 = {0};
     p4.id = 4;
-    strcpy(p4.nome, "Vesper");
+    strcpy(p4.nome, "Fabinho");
     p4.raca = HALFING;
     p4.classe = LADINO;
     p4.nivel = 2;
@@ -320,10 +320,7 @@ static void menuConfigurarContexto(ContextoEncontro *ctx, int *contextoDefinido)
     ctx->dificuldade = (Dificuldade)d;
     *contextoDefinido = 1;
 
-    printf("Contexto definido: %s | %s | Dificuldade %s\n",
-           terrenoParaTexto(ctx->terreno),
-           periodoParaTexto(ctx->periodo),
-           dificuldadeParaTexto(ctx->dificuldade));
+    printf("Contexto definido: %s | %s | Dificuldade %s\n", terrenoParaTexto(ctx->terreno), periodoParaTexto(ctx->periodo), dificuldadeParaTexto(ctx->dificuldade));
 }
 
 int main(int argc, char *argv[])
@@ -409,9 +406,7 @@ int main(int argc, char *argv[])
             }
             ListaCandidatos candidatos;
             int qtd = filtraCandidatos(&bestiario, &contexto, &candidatos);
-            printf("\n=== MONSTROS ELEGIVEIS (%s | %s) ===\n",
-                   terrenoParaTexto(contexto.terreno),
-                   periodoParaTexto(contexto.periodo));
+            printf("\n=== MONSTROS ELEGIVEIS (%s | %s) ===\n", terrenoParaTexto(contexto.terreno), periodoParaTexto(contexto.periodo));
             if (qtd <= 0)
             {
                 printf("Nenhum monstro elegivel encontrado para este contexto.\n");
@@ -421,10 +416,7 @@ int main(int argc, char *argv[])
                 for (int i = 0; i < candidatos.quantidade; i++)
                 {
                     const Monstro *m = candidatos.itens[i];
-                    printf("  [%d] %s | Freq: %s | Poder Ind. Contextual: %d\n",
-                           m->id, m->nome,
-                           frequenciaParaTexto(m->frequencia),
-                           poderIndividualContextual(m, &contexto));
+                    printf("[%d] %s | Freq: %s | Poder Ind. Contextual: %d\n", m->id, m->nome, frequenciaParaTexto(m->frequencia), poderIndividualContextual(m, &contexto));
                 }
             }
             break;
@@ -448,10 +440,7 @@ int main(int argc, char *argv[])
 
             int status = geraPropostas(&bestiario, &grupo, &contexto, &propostas);
             printf("\n=== GERACAO DE PROPOSTAS ===\n");
-            printf("Grupo: Poder %d | Dificuldade: %s | Faixa alvo: [%d..%d]\n",
-                   grupo.poderTotal,
-                   dificuldadeParaTexto(contexto.dificuldade),
-                   pMin, pMax);
+            printf("Grupo: Poder %d | Dificuldade: %s | Faixa alvo: [%d..%d]\n", grupo.poderTotal, dificuldadeParaTexto(contexto.dificuldade), pMin, pMax);
 
             if (status == ERRO_SEM_CANDIDATOS)
             {
@@ -516,8 +505,7 @@ int main(int argc, char *argv[])
             }
             else
             {
-                printf("\n=== ENCONTRO ESCOLHIDO (Proposta %d) ===\n",
-                       propostas.indiceEscolhido + 1);
+                printf("\n=== ENCONTRO ESCOLHIDO (Proposta %d) ===\n", propostas.indiceEscolhido + 1); 
                 exibeEncontro(&propostas.propostas[propostas.indiceEscolhido], &bestiario);
             }
             break;

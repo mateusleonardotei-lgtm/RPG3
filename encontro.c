@@ -3,6 +3,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+//-----------------------------------------------------------------------------------------------
+// Função para calcular o peso relativo de uma Frequencia de monstro
+
 static int pesoFrequencia(Frequencia freq)
 {
     switch (freq)
@@ -21,6 +24,9 @@ static int pesoFrequencia(Frequencia freq)
         return 0;
     }
 }
+
+//-----------------------------------------------------------------------------------------------
+// Função para verificar se o contexto do encontro é válido
 
 static int contextoValido(const ContextoEncontro *ctx)
 {
@@ -43,6 +49,9 @@ static int contextoValido(const ContextoEncontro *ctx)
     return 1;
 }
 
+//-----------------------------------------------------------------------------------------------
+// Função para verificar se a ficha de poder do monstro é válida
+
 static int fichaPoderValida(const Monstro *m)
 {
     if (!m || !validaMonstro(m))
@@ -64,6 +73,9 @@ static int fichaPoderValida(const Monstro *m)
     return 1;
 }
 
+//-----------------------------------------------------------------------------------------------
+// Função para inicializar um encontro vazio
+
 static void inicializaEncontroVazio(Encontro *e)
 {
     if (!e)
@@ -80,6 +92,9 @@ static void inicializaEncontroVazio(Encontro *e)
     e->quantidadeMonstros = 0;
     e->poderTotal = 0;
 }
+
+//-----------------------------------------------------------------------------------------------
+// Função para calcular a faixa de poder do encontro com base na dificuldade
 
 void calculaFaixaDificuldade(int poderGrupo, Dificuldade dificuldade, int *minimo, int *maximo)
 {
@@ -117,6 +132,9 @@ void calculaFaixaDificuldade(int poderGrupo, Dificuldade dificuldade, int *minim
     *maximo = (poderGrupo * pctMax) / 100;
 }
 
+//-----------------------------------------------------------------------------------------------
+// Função para verificar se um monstro é compatível com o contexto do encontro
+
 int monstroCompativel(const Monstro *m, const ContextoEncontro *contexto) {
     if (!fichaPoderValida(m) || !contextoValido(contexto)) {
         return 0;
@@ -129,6 +147,9 @@ int monstroCompativel(const Monstro *m, const ContextoEncontro *contexto) {
     Atividade atividadeBuscada = (contexto->periodo == PERIODO_DIA) ? DIURNO : NOTURNO;
     return ativoNoPeriodo(m, atividadeBuscada);
 }
+
+//-----------------------------------------------------------------------------------------------
+// Função para filtrar candidatos de monstro com base no contexto do encontro
 
 int filtraCandidatos(const Bestiario *b, const ContextoEncontro *contexto, ListaCandidatos *saida)
 {
@@ -156,6 +177,9 @@ int filtraCandidatos(const Bestiario *b, const ContextoEncontro *contexto, Lista
     return saida->quantidade;
 }
 
+//-----------------------------------------------------------------------------------------------
+// Função para calcular o poder individual de um monstro no contexto do encontro
+
 int poderIndividualContextual(const Monstro *m, const ContextoEncontro *contexto)
 {
     if (!m || !contextoValido(contexto))
@@ -179,6 +203,9 @@ int poderIndividualContextual(const Monstro *m, const ContextoEncontro *contexto
     return (poder < 1) ? 1 : poder;
 }
 
+//-----------------------------------------------------------------------------------------------
+// Função para calcular o poder de um componente do encontro (espécie + quantidade)
+
 int poderComponente(const Monstro *m, int quantidade, const ContextoEncontro *contexto)
 {
     if (!m || quantidade <= 0 || !contextoValido(contexto))
@@ -196,6 +223,9 @@ int poderComponente(const Monstro *m, int quantidade, const ContextoEncontro *co
 
     return total;
 }
+
+//-----------------------------------------------------------------------------------------------
+// Função para calcular o poder total do encontro com base nos componentes
 
 int calculaPoderEncontro(Encontro *e, const Bestiario *b, const ContextoEncontro *contexto)
 {
@@ -224,6 +254,9 @@ int calculaPoderEncontro(Encontro *e, const Bestiario *b, const ContextoEncontro
     e->poderTotal = somaPoder;
     return somaPoder;
 }
+
+//-----------------------------------------------------------------------------------------------
+// Função para sortear um monstro ponderado pela frequência
 
 const Monstro *sorteiaMonstroPonderado(const ListaCandidatos *candidatos)
 {
@@ -257,6 +290,9 @@ const Monstro *sorteiaMonstroPonderado(const ListaCandidatos *candidatos)
 
     return candidatos->itens[candidatos->quantidade - 1];
 }
+
+//-----------------------------------------------------------------------------------------------
+// Função para tentar gerar um encontro com base nos candidatos, contexto e faixa de poder
 
 int tentaGerarEncontro(const Bestiario *b, const ListaCandidatos *candidatos, const ContextoEncontro *contexto, int poderMinimo, int poderMaximo, Encontro *saida)
 {
@@ -353,6 +389,9 @@ int tentaGerarEncontro(const Bestiario *b, const ListaCandidatos *candidatos, co
     return 0;
 }
 
+//-----------------------------------------------------------------------------------------------
+// Função auxiliar para ordenar os componentes do encontro por ID de monstro
+
 static void ordenaComponentesPorId(ComponenteEncontro vet[], int n)
 {
     for (int i = 0; i < n - 1; i++)
@@ -368,6 +407,9 @@ static void ordenaComponentesPorId(ComponenteEncontro vet[], int n)
         }
     }
 }
+
+//-----------------------------------------------------------------------------------------------
+// Função para verificar se dois encontros são iguais (mesmas espécies e quantidades)
 
 int encontrosIguais(const Encontro *a, const Encontro *b)
 {
@@ -402,6 +444,9 @@ int encontrosIguais(const Encontro *a, const Encontro *b)
 
     return 1;
 }
+
+//-----------------------------------------------------------------------------------------------
+// Função para gerar propostas de encontros com base no bestiário, grupo e contexto
 
 int geraPropostas(const Bestiario *b, const GrupoAventura *grupo, const ContextoEncontro *contexto, ConjuntoPropostas *saida)
 {
@@ -485,6 +530,9 @@ int geraPropostas(const Bestiario *b, const GrupoAventura *grupo, const Contexto
     return GERACAO_SUCESSO;
 }
 
+//-----------------------------------------------------------------------------------------------
+// Função para escolher uma proposta de encontro pelo índice
+
 int escolheProposta(ConjuntoPropostas *conjunto, int opcao)
 {
     if (!conjunto)
@@ -499,6 +547,9 @@ int escolheProposta(ConjuntoPropostas *conjunto, int opcao)
     return 1;
 }
 
+//-----------------------------------------------------------------------------------------------
+// Função para exibir o encontro e seus componentes
+
 void exibeEncontro(const Encontro *e, const Bestiario *b)
 {
     if (!e)
@@ -507,7 +558,7 @@ void exibeEncontro(const Encontro *e, const Bestiario *b)
     }
     if (e->quantidadeEspecies <= 0)
     {
-        printf("  [Encontro vazio]\n");
+        printf("[Encontro vazio]\n");
         return;
     }
 
@@ -519,6 +570,9 @@ void exibeEncontro(const Encontro *e, const Bestiario *b)
     }
     printf("Total de criaturas: %d | Poder Total do Encontro: %d\n", e->quantidadeMonstros, e->poderTotal);
 }
+
+//-----------------------------------------------------------------------------------------------
+// Funções auxiliares para converter enums em texto
 
 const char *dificuldadeParaTexto(Dificuldade dificuldade)
 {
@@ -534,6 +588,9 @@ const char *dificuldadeParaTexto(Dificuldade dificuldade)
         return "Desconhecida";
     }
 }
+
+//-----------------------------------------------------------------------------------------------
+// Função para converter o período do encontro em texto
 
 const char *periodoParaTexto(Periodo periodo)
 {
